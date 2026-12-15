@@ -1,0 +1,9 @@
+{
+  "status": "posthoc descriptive sensitivity, not a replacement primary",
+  "selection": "primary eligible graphs without repeated reference Laplacian eigenvalues at registered1e-10 threshold",
+  "graphs": 54,
+  "graph_seed_pairs": 162,
+  "iid_mean_accuracy": 0.7510288065843621,
+  "signed075_mean_accuracy": 0.33796296296296297,
+  "mean_difference": -0.4130658436213992
+}

@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "matching_rows": 48060,
+  "covariance_controls": 8340,
+  "numeric_fields": 1815000,
+  "maximum_absolute_difference": 1.0658141036401503e-14,
+  "scope": "All saved score/optimality/derived-count checks; tied saved Hungarian selections retained"
+}

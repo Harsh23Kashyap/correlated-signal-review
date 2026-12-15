@@ -1,0 +1,19 @@
+{
+  "PROTOCOL.md": "f1b76a9c2383fd948e32027dd4228df49e043345d30a37f6d50d39ddc35d32c0",
+  "requirements.txt": "891bc95c6b9d474f4fa3c90128f91b0ba7b28d2146384e089d6b30d6402aa73d",
+  "COHORT.json": "5d305237f78fdcc2858f0eedadde454972719d47cc01d53afa488c79501524b0",
+  "ENVIRONMENT.json": "bea42207722dc1164ba2b6c920b081312ac10b6d51ab40b62a4258145800e189",
+  "PRE_EXECUTION.json": "767368eeb143810217ab4456a8fa64aeffa9067b55fa489e760836438c4d1dfa",
+  "study.py": "a5e20bbdacd8b9157d71fe6395bf642cdef1cd21a1c1494f330c7cf53edeca13",
+  "check_results.py": "53bdcccb29563455aed1458e8a95b10aaf7eec8fe75cf6e7ad36a13cf06fa710",
+  "validation.json": "fff55edb4dcaacd0f6752ee08a41370f5daae4216e48c05a4d7330f6a8e6c881",
+  "SENSITIVITY.json": "9be7dae0327455640a6a3066cc9fd642edd46537f7b8ce8902c8a2bad3a1679a",
+  "sources/graph-source.json": "27232ddb49b36d43b7cd31cc43f71c9ee37de86a08001ff968c87421452aea15",
+  "results/conditions.json.gz": "0dbb858976fa4a09a0c09c9408b4df095624001c76a9b0f7113e0cb8e77b79ed",
+  "results/covariance-controls.json.gz": "b3bde6b763deebb5ec154598ed68e26a3f6e714a9aec741e7c3656d604ee491c",
+  "results/graphs.json": "2236c43ae8a89c1a2c1c484c72df2517e617231e6c9f26349226bf96ffbe3e19",
+  "results/manifest.json": "42135e3b852a8eb03eb2283f986fa029f51b8c7adc7652173b7ac48b079da946",
+  "results/matches.json.gz": "87091f9edf25798a57190cdfbe6f86198bb9483a57de94f0a9eab8f2af9e10cd",
+  "results/sufficient.json.gz": "fff04f3e5856c664fdbe6565823c59d2493234f8c29af37bd3d68418af0a7e63",
+  "results/summary.json": "53c27bb9b24baf47078018d1afa3756897c628743a08c68e1b0d34cfda1b74c9"
+}

@@ -1,0 +1,13 @@
+{
+  "paper_doi": "10.1109/ICASSP48485.2024.10447364",
+  "source": "own Equation8 Hungarian reimplementation and synthetic correlated signals; no author code run",
+  "protocol_commit": "cb2dd01",
+  "pre_execution_code_commit": "d77cb5c",
+  "first_outcome_commit": "5d99e22",
+  "private_history_not_pushed": true,
+  "graphs": 139,
+  "conditions": 8340,
+  "matching_rows": 48060,
+  "warnings_retained": "executed/first-execution-status.json",
+  "independent_validation": "validation.json"
+}

@@ -1,0 +1,16 @@
+{
+  "stage": "before first matching/symmetry/scientific execution",
+  "files": {
+    "PROTOCOL.md": "f1b76a9c2383fd948e32027dd4228df49e043345d30a37f6d50d39ddc35d32c0",
+    "requirements.txt": "891bc95c6b9d474f4fa3c90128f91b0ba7b28d2146384e089d6b30d6402aa73d",
+    "COHORT.json": "5d305237f78fdcc2858f0eedadde454972719d47cc01d53afa488c79501524b0",
+    "ENVIRONMENT.json": "bea42207722dc1164ba2b6c920b081312ac10b6d51ab40b62a4258145800e189",
+    "study.py": "a5e20bbdacd8b9157d71fe6395bf642cdef1cd21a1c1494f330c7cf53edeca13",
+    "check_results.py": "53bdcccb29563455aed1458e8a95b10aaf7eec8fe75cf6e7ad36a13cf06fa710",
+    "sources/graph-source.json": "27232ddb49b36d43b7cd31cc43f71c9ee37de86a08001ff968c87421452aea15"
+  },
+  "count_graphs": 139,
+  "covariance_conditions": 8340,
+  "matching_rows": 48060,
+  "no_preliminary_outcomes": true
+}

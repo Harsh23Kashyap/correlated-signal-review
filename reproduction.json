@@ -1,0 +1,13 @@
+{
+  "status": "passed_registered_portability_rules",
+  "maximum_checked_numeric_difference": 0.0,
+  "all_covariances_and_sufficient_moments_checked": true,
+  "total_matching_rows": 48060,
+  "nondegenerate_unique_assignments_equal": 1638,
+  "nondegenerate_near_tied_rows": 20922,
+  "degenerate_rows_retained_not_required_to_have_same_basis": 25500,
+  "degenerate_assignment_changes": 0,
+  "first_primary_mean_difference": -0.4124850657108722,
+  "fresh_primary_mean_difference": -0.4124850657108722,
+  "scope": "Raw degenerate eigenvector assignments are platform dependent; not a full-byte/all-assignment reproducibility claim."
+}

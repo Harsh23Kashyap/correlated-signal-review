@@ -1,0 +1,13 @@
+{
+  "python": "3.12.12 (main, Jan 14 2026, 23:36:32) [Clang 21.1.4 ]",
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "numpy": "2.2.6",
+  "scipy": "1.16.3",
+  "networkx": "3.5",
+  "CPU_only": true,
+  "execution_threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "stage": "before scientific execution"
+}

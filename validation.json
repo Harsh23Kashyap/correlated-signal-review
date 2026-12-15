@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "graphs": 139,
+  "conditions": 8340,
+  "matching_rows": 48060,
+  "sufficient_moment_records": 1251,
+  "maximum_absolute_residual": 7.105427357601002e-15,
+  "independent_checks": [
+    "exhaustive automorphisms",
+    "regenerated PCG64 streams",
+    "expanded signal covariance",
+    "eigen residuals and orthogonality",
+    "scalar-loop scores",
+    "all permutation objectives",
+    "identity/orbit counts",
+    "full covariance minima",
+    "exact rational primary summary"
+  ]
+}

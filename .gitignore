@@ -1,0 +1,9 @@
+sources/*.html
+sources/*.pdf
+sources/*.txt
+sources/figures/
+.venv/
+qa/
+__pycache__/
+
+fresh-results/

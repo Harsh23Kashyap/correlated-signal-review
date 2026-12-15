@@ -1,0 +1,23 @@
+{
+  "status": "terminal",
+  "exit_code": 0,
+  "graphs": 139,
+  "conditions": 8340,
+  "matching_rows": 48060,
+  "warnings_preserved": {
+    "category": "NumPy RuntimeWarning",
+    "operations": [
+      "matmul in sufficient moments cc/ww/zw/cw",
+      "matmul in sample construction"
+    ],
+    "messages": [
+      "divide by zero encountered in matmul",
+      "overflow encountered in matmul",
+      "invalid value encountered in matmul"
+    ]
+  },
+  "interpretation": "No claim of harmlessness before independent reconstruction. JSON serialization used allow_nan=False; full independent numerical checks are next.",
+  "outcomes": "results",
+  "pre_execution_commit": "d77cb5c",
+  "no_result_tuning_or_rerun": true
+}

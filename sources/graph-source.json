@@ -1,0 +1,10 @@
+{
+  "package": "networkx",
+  "version": "3.5",
+  "source_files": {
+    "generators/atlas.py": "71b922fe86038bfeef9e249eb2a259f8f08433706f9f311d8d27374c0decd717",
+    "generators/atlas.dat.gz": "73fc416df0164923607751cb759f4ae81deb5f6550bf25be59c86de3b747e41d"
+  },
+  "cohort_sha256": "5d305237f78fdcc2858f0eedadde454972719d47cc01d53afa488c79501524b0",
+  "cohort_only_no_symmetry_or_matching_evaluated": true
+}

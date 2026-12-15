@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Signal Atlas — inspect the matching assumption</title>
+    <meta
+      name="description"
+      content="Inspect how excitation correlation changes graph-signal matching, using a complete small-graph study and source-bound review desk."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      :root {
+        --font-scale: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#workspace">Skip to inspection</a>
+    <main id="ui-content">
+      <header>
+        <a class="wordmark" href="#" aria-label="Signal Atlas home"
+          ><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+            <path
+              d="M6 6h5M6 16h5M6 26h5M21 6h5M21 16h5M21 26h5M11 6l10 20M11 16l10-10M11 26l10-10"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            /></svg
+          >Signal Atlas</a
+        ><span>A graph-signal review desk</span
+        ><button id="theme" type="button">Dark theme</button>
+      </header>
+      <section class="opening">
+        <div>
+          <h1>Which nodes can<br />this signal identify?</h1>
+          <p>
+            I extended Liu, Scaglione and Peisert’s graph-signal matching
+            question with a complete small-graph study. Change the excitation
+            model and inspect what the assignment establishes.
+          </p>
+        </div>
+        <aside>
+          <p class="finding-label">The registered comparison</p>
+          <strong>77.8% → 36.6%</strong>
+          <p>
+            Mean asymmetric-node accuracy fell under a strong signed common
+            mode. Equally strong constant-mode correlation stayed close to the
+            iid control.
+          </p>
+          <p class="fine">
+            93 eligible mathematical graphs, 3 seeds, 512 samples, K=n−1.
+            Synthetic signals; no real identities.
+          </p>
+        </aside>
+      </section>
+      <nav class="work-nav" aria-label="Workspaces">
+        <button type="button" data-tab="inspect" aria-pressed="true">
+          Inspect a case</button
+        ><button type="button" data-tab="results" aria-pressed="false">
+          Complete results</button
+        ><button type="button" data-tab="source" aria-pressed="false">
+          Source & limits
+        </button>
+      </nav>
+      <section
+        id="workspace"
+        tabindex="-1"
+        aria-label="Signal matching inspection"
+      >
+        <div id="inspect-panel">
+          <div
+            id="examples"
+            class="examples"
+            aria-label="Deterministic saved examples"
+          >
+            Loading saved examples…
+          </div>
+          <div id="load-status" role="status">Loading the study index…</div>
+          <button id="retry" type="button" hidden>Retry data</button>
+          <div class="desk">
+            <aside class="controls">
+              <label
+                >Find a graph<input
+                  type="search"
+                  id="graph-search"
+                  placeholder="Atlas number or vertex count"
+              /></label>
+              <div class="size-filter" aria-label="Graph size">
+                <button type="button" data-size="all" aria-pressed="true">
+                  All</button
+                ><button type="button" data-size="4" aria-pressed="false">
+                  4 nodes</button
+                ><button type="button" data-size="5" aria-pressed="false">
+                  5 nodes</button
+                ><button type="button" data-size="6" aria-pressed="false">
+                  6 nodes
+                </button>
+              </div>
+              <p id="graph-count" class="fine"></p>
+              <div
+                id="graph-list"
+                class="graph-list"
+                aria-label="Graph choices"
+              ></div>
+              <div class="graph-pages">
+                <button id="previous-graphs" type="button" disabled>
+                  Previous graphs</button
+                ><button id="next-graphs" type="button">Next graphs</button>
+              </div>
+              <fieldset>
+                <legend>Excitation mechanism</legend>
+                <div class="mechanisms">
+                  <button
+                    type="button"
+                    data-mechanism="iid"
+                    aria-pressed="false"
+                  >
+                    Independent</button
+                  ><button
+                    type="button"
+                    data-mechanism="constant"
+                    aria-pressed="false"
+                  >
+                    Constant mode</button
+                  ><button
+                    type="button"
+                    data-mechanism="signed"
+                    aria-pressed="true"
+                  >
+                    Signed mode
+                  </button>
+                </div>
+                <label
+                  >Correlation strength<select id="strength">
+                    <option value="025">0.25</option>
+                    <option value="075" selected>0.75</option>
+                  </select></label
+                >
+                <p id="mechanism-note" class="fine"></p>
+              </fieldset>
+              <fieldset>
+                <legend>Signal information</legend>
+                <div class="sample-buttons">
+                  <button type="button" data-samples="64" aria-pressed="false">
+                    64</button
+                  ><button type="button" data-samples="512" aria-pressed="true">
+                    512</button
+                  ><button
+                    type="button"
+                    data-samples="4096"
+                    aria-pressed="false"
+                  >
+                    4,096</button
+                  ><button type="button" data-samples="0" aria-pressed="false">
+                    Population
+                  </button>
+                </div>
+                <label
+                  >Seed<select id="seed">
+                    <option>20261215</option>
+                    <option>20261216</option>
+                    <option>20261217</option>
+                  </select></label
+                ><label for="k"
+                  >Eigenvectors used: <output id="k-label">—</output></label
+                ><input
+                  id="k"
+                  type="range"
+                  min="1"
+                  max="6"
+                  value="5"
+                  step="1"
+                />
+                <p class="fine">
+                  All K are saved. The primary comparison fixes K=n−1; this
+                  control does not tune the study’s headline.
+                </p>
+              </fieldset>
+            </aside>
+            <div
+              id="calculation"
+              class="calculation"
+              contenteditable="false"
+              aria-busy="true"
+            >
+              <div class="case-heading">
+                <div>
+                  <p class="fine" id="case-key">Waiting for a saved case</p>
+                  <h2 id="case-title">Inspect the assignment</h2>
+                </div>
+                <div id="mini-graph"></div>
+              </div>
+              <div class="selected-row">
+                <span>Inspect anonymous row</span>
+                <div
+                  id="node-buttons"
+                  class="node-buttons"
+                  aria-label="Anonymous row selection"
+                ></div>
+              </div>
+              <div id="mapping" class="mapping"></div>
+              <p class="fine">
+                Hatched reference nodes share a structural orbit.
+              </p>
+              <div class="mapping-legend">
+                <span><i class="saved-line"></i>Saved assignment</span
+                ><span><i class="truth-line"></i>Known synthetic truth</span>
+              </div>
+              <div class="motion-controls">
+                <button type="button" id="play">Replay explanation</button
+                ><button type="button" id="next">Next step</button
+                ><button type="button" id="stop" disabled>Stop</button
+                ><button type="button" id="motion" aria-pressed="false">
+                  Motion off</button
+                ><span id="step-count">4 / 4</span>
+              </div>
+              <p id="step-copy" class="step-copy" aria-live="polite"></p>
+              <div id="metrics" class="metrics"></div>
+              <p id="case-interpretation" class="interpretation"></p>
+              <p id="ambiguity-note" class="fine"></p>
+              <details>
+                <summary>
+                  Score matrix, structural orbits and stronger controls
+                </summary>
+                <p id="row-explanation"></p>
+                <div id="score-matrix" class="matrix-scroll"></div>
+                <div id="exact-details"></div>
+              </details>
+            </div>
+          </div>
+          <section class="review">
+            <div>
+              <h3>Keep a source-bound review</h3>
+              <p>
+                Save a note locally or export the selected graph, condition,
+                matrices, saved match and actual outcomes. Nothing is uploaded.
+              </p>
+            </div>
+            <label
+              >Review note<textarea
+                id="note"
+                rows="2"
+                maxlength="2000"
+                placeholder="Which assumption would you check before a release?"
+              ></textarea>
+            </label>
+            <div class="button-row">
+              <button type="button" id="save">Save locally</button
+              ><button type="button" id="restore">Restore</button
+              ><button type="button" id="undo" disabled>Undo restore</button
+              ><button type="button" id="clear">Clear saved review</button
+              ><button type="button" id="export" class="primary" disabled>
+                Export case JSON
+              </button>
+            </div>
+            <p id="review-status" role="status"></p>
+          </section>
+        </div>
+        <div id="results-panel" hidden>
+          <div class="section-heading">
+            <h2>Correlation magnitude<br />is not the whole story.</h2>
+            <p>
+              The registered primary comparison uses all 93 graphs with a
+              nonempty exact asymmetric set. All 139 graph records remain
+              available, including undefined-accuracy and degenerate cases.
+            </p>
+          </div>
+          <div id="results-content"></div>
+          <button id="export-summary" type="button" disabled>
+            Export complete summary
+          </button>
+        </div>
+        <div id="source-panel" hidden>
+          <article class="source">
+            <h2>From graph signals<br />to a testable assumption.</h2>
+            <p>
+              The paper matches observed signal components to a reference graph
+              using absolute eigenvectors and an assignment algorithm. Its
+              conclusion asks what happens when excitations are correlated. I
+              tested two controlled covariance directions rather than treating
+              every correlation as the same disturbance.
+            </p>
+            <p>
+              <a
+                href="https://www.cs.ucdavis.edu/~peisert/research/2024-ICASSP-Privacy-Leakage-Graph.pdf"
+                >Liu, Scaglione & Peisert · ICASSP 2024 paper</a
+              >
+            </p>
+            <details>
+              <summary>What was fixed before execution</summary>
+              <p>
+                Every connected NetworkX 3.5 atlas graph with 4–6 vertices: 139
+                topologies, one labeled representative per isomorphism class.
+                Three seeds, five excitation arms, three sample sizes and exact
+                population covariances. All K=1…n are retained, producing 48,060
+                matching rows across 8,340 covariance conditions.
+              </p>
+              <p>
+                The low-pass filter is (I+0.1L)⁻¹, with noise variance 0.01. The
+                primary fixes 512 samples and K=n−1. No graph, seed or K was
+                selected after outputs to improve the headline. This is an own
+                reimplementation of the paper’s matching equation, not
+                author-code execution or its ER/Facebook reproduction.
+              </p>
+            </details>
+            <details>
+              <summary>Why the two correlation mechanisms differ</summary>
+              <p>
+                The covariance is (1−r)I+r vvᵀ. A constant v commutes with the
+                Laplacian and preserves its population eigenspaces. A balanced
+                signed v need not commute. Finite samples still introduce
+                estimation error, and repeated eigenspaces can rotate. Only
+                registered synthetic conditions are replayed here.
+              </p>
+              <p>
+                Graph-only automorphism orbits describe structural ambiguity
+                under graph-respecting assumptions. Node-tied priors and side
+                information can break it. An orbit label is not a universal
+                privacy guarantee.
+              </p>
+            </details>
+            <details>
+              <summary>What the scores do not prove</summary>
+              <p>
+                Oracle row margins use the known synthetic permutation. They are
+                not deployable confidence estimates. A nonpositive
+                sufficient-condition margin does not prove global assignment
+                impossibility. A positive assignment gap proves uniqueness of
+                that objective’s optimum, not that the objective recovers a true
+                identity.
+              </p>
+              <p>
+                The source’s theorem is asymptotic and sufficient, with a
+                literal boundedness condition. These finite Gaussian experiments
+                do not certify it. The selected K convention is explicit; the
+                short paper does not provide a unique executable gap-selection
+                rule.
+              </p>
+            </details>
+            <details>
+              <summary>Independent checks, warnings and portability</summary>
+              <p>
+                All rows passed brute-force automorphism and permutation checks,
+                regenerated random streams, an independently expanded covariance
+                formula, eigen residuals and exact-rational primary aggregation.
+                Browser calculations reconstruct all saved score matrices and
+                optimality checks while preserving the saved Hungarian selection
+                in tied cases.
+              </p>
+              <p>
+                The first run emitted NumPy matmul warnings but completed with
+                finite outputs. Those warnings remain recorded. Independent
+                reconstruction checked all saved moments and covariances with a
+                maximum residual of 7.11×10⁻¹⁵; outcomes were not rewritten to
+                remove warnings.
+              </p>
+              <p>
+                Absolute eigenvectors remove sign ambiguity, not rotations
+                inside repeated eigenspaces. Fresh-run rules were fixed before
+                execution: compare moments, covariances and nondegenerate
+                scores; separately retain degenerate and tied assignments. The
+                headline describes the saved first execution, not a claim that
+                every raw assignment is portable across numerical libraries.
+              </p>
+            </details>
+            <details>
+              <summary>Limits and useful next work</summary>
+              <p>
+                No benchmark social-network users, actual grid measurements,
+                private identities, model inference or external users were
+                involved. No real-person identification service, MOTA gain,
+                novel matching theorem or production privacy certificate is
+                claimed.
+              </p>
+              <p>
+                The covariance control knows more than the spectral method and
+                often does better. Larger graphs, different filters, unknown
+                correlation models and time-dependent signals need separate
+                experiments. The posthoc nondegenerate sensitivity is labeled
+                separately and does not replace the primary.
+              </p>
+            </details>
+            <h3>Code and complete results</h3>
+            <ul>
+              <li>
+                <a
+                  href="https://github.com/Harsh23Kashyap/correlated-signal-review"
+                  >Repository and reproduction commands</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Harsh23Kashyap/correlated-signal-review/blob/main/PROTOCOL.md"
+                  >Prospective protocol</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Harsh23Kashyap/correlated-signal-review/blob/main/FINDINGS.md"
+                  >Findings and stronger controls</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Harsh23Kashyap/correlated-signal-review/blob/main/results/matches.json.gz"
+                  >All 48,060 matching rows</a
+                >
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+      <footer>
+        <span>Signal Atlas · Harsh Kashyap</span
+        ><a href="https://github.com/Harsh23Kashyap/correlated-signal-review"
+          >Code & evidence</a
+        ><button type="button" id="edit-copy">
+          Edit this presentation locally
+        </button>
+      </footer>
+    </main>
+    <!-- PRESENTATION_INFRASTRUCTURE -->
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
