@@ -1,0 +1,19 @@
+{
+  "first_linux_run": 49441252718,
+  "first_linux_head": "0c1283d78daa87a59e4a8b64e9070d02562f6435",
+  "first_linux_artifact": 16834820009,
+  "receipt": {
+    "status": "passed_registered_portability_rules",
+    "maximum_checked_numeric_difference": 8.080758284734202e-13,
+    "all_covariances_and_sufficient_moments_checked": true,
+    "total_matching_rows": 48060,
+    "nondegenerate_unique_assignments_equal": 1638,
+    "nondegenerate_near_tied_rows": 20922,
+    "degenerate_rows_retained_not_required_to_have_same_basis": 25500,
+    "degenerate_assignment_changes": 22603,
+    "first_primary_mean_difference": -0.4124850657108722,
+    "fresh_primary_mean_difference": -0.3978494623655914,
+    "scope": "Raw degenerate eigenvector assignments are platform dependent; not a full-byte/all-assignment reproducibility claim."
+  },
+  "first_scientific_outcomes_preserved": true
+}

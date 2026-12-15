@@ -58,3 +58,5 @@ I read all five paper pages and references, both figures, and the mathematical s
 This is a small-graph synthetic diagnostic, not a real-person identification service, population-prevalence estimate or production privacy guarantee. Larger graphs, different filters, temporal correlation, real measurements and external usability remain untested.
 
 Own code is MIT licensed. NetworkX graph-atlas attribution and its BSD license are in `NETWORKX_LICENSE.txt`. Locally hosted Big Shoulders and Public Sans retain their OFL and source notices in `site/fonts/`.
+
+The first Linux reproduction is retained in [PORTABILITY.json](PORTABILITY.json). It changed 22,603 of 25,500 degenerate raw assignments, while all 1,638 unique nondegenerate assignments agreed. The primary difference was −39.78 pp on that run versus −41.25 pp in the saved macOS outcome. The website labels the saved platform explicitly.

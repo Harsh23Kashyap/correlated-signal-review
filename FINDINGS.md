@@ -29,3 +29,7 @@ Fresh-run portability follows the rules frozen before execution: compare all mom
 ## Interpretation
 
 This extends the paper's correlated-excitation question with a controlled finite study and a source-bound review tool. It does not reproduce the paper's 50-node ER or 348-user Facebook experiments, introduce a new matcher, validate the asymptotic theorem or identify real people. The graph cohort and all signals are mathematical/synthetic. Larger networks, different filters, real grid measurements, correlated observations across time and external user studies remain untested.
+
+## First Linux reproduction
+
+The first Linux run (49441252718, head 0c1283d) passed the registered portability rules. All covariance/moment checks and nondegenerate score checks agreed within 8.09e−13; all 1,638 unique nondegenerate assignments matched. Of 25,500 degenerate rows, 22,603 raw assignments changed. Another 20,922 nondegenerate rows had near-tied global objectives and were not required to select the same raw permutation. The aggregate primary difference was −39.78 percentage points, versus −41.25 in the saved macOS first outcome. This is a material platform qualification, not full raw-assignment reproduction. The first outcomes and their 17 seals remain unchanged. See PORTABILITY.json for the actual receipt.
