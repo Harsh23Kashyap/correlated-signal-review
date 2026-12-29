@@ -248,6 +248,7 @@ async function loadGraph(id, restoreK = null) {
     "exact-details",
   ])
     $(key).innerHTML = "";
+  $("node-buttons").innerHTML = Array.from({length: record.n}, (_,i) => `<button type="button" disabled>${letters[i]}</button>`).join("");
   $("row-explanation").textContent = "";
   $("ambiguity-note").textContent = "";
   $("case-title").textContent = "Loading " + id;
@@ -458,6 +459,7 @@ async function loadIndex() {
           `<button type="button" data-example="${i}">${e.title}</button>`,
       )
       .join("");
+    $("examples").setAttribute("aria-busy", "false");
     graphChoices();
     results();
     await useExample(0);
@@ -465,6 +467,7 @@ async function loadIndex() {
     $("load-status").textContent = "Study index could not load: " + e.message;
     $("retry").hidden = false;
     $("examples").textContent = "Saved examples unavailable.";
+    $("examples").setAttribute("aria-busy", "false");
   }
 }
 document.addEventListener("click", async (e) => {

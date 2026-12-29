@@ -9,7 +9,7 @@
       name="description"
       content="Inspect how excitation correlation changes graph-signal matching, using a complete small-graph study and source-bound review desk."
     />
-    <link rel="stylesheet" href="style.css?v=e4861a57b995" />
+    <link rel="stylesheet" href="style.css?v=696dbd83615b" />
     <style>
       :root {
         --font-scale: 1;
@@ -73,9 +73,9 @@
           <div
             id="examples"
             class="examples"
-            aria-label="Deterministic saved examples"
+            aria-label="Deterministic saved examples" aria-busy="true"
           >
-            Loading saved examples…
+            <button type="button" disabled>A structured correlation loss</button><button type="button" disabled>A commuting control</button><button type="button" disabled>Graph-only ambiguity</button><button type="button" disabled>A repeated eigenspace</button>
           </div>
           <div id="load-status" role="status">Loading the study index…</div>
           <button id="retry" type="button" hidden>Retry data</button>
@@ -198,7 +198,7 @@
                   id="node-buttons"
                   class="node-buttons"
                   aria-label="Anonymous row selection"
-                ></div>
+                ><button type="button" disabled>A</button><button type="button" disabled>B</button><button type="button" disabled>C</button><button type="button" disabled>D</button></div>
               </div>
               <div id="mapping" class="mapping"></div>
               <p class="fine">
@@ -913,4 +913,4 @@ document.addEventListener('keydown', event => {
 });
 
 </script>
-<script type="module" src="app.js?v=63af2612fa89"></script></body></html>
+<script type="module" src="app.js?v=70253f20ec5d"></script></body></html>
