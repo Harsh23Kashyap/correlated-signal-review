@@ -8,12 +8,12 @@ The paper asks how correlated excitations affect node matching. I tested two con
 
 The complete construction has **139 mathematical graphs, 8,340 covariance conditions and 48,060 all-K matching rows**. No real identities, social-network users or grid measurements are involved. All graphs and registered conditions can be inspected in the application.
 
-## Use the review desk
+## Open the application
 
-- Search or page through the graph atlas. Change excitation direction, correlation strength, sample count, seed and K.
+- Start with a saved example on the [public website](https://harsh23kashyap.github.io/correlated-signal-review/), or search the graph atlas. Change excitation direction, correlation strength, sample count, seed and K.
 - Select an anonymous row to compare its saved assignment with its known synthetic origin. Inspect scores, graph-only orbits and the stronger known-filter control.
 - Review repeated-eigenvalue and tied-objective warnings. Neither a matching score nor a unique optimum is an identity certificate.
-- Step through the explanation, turn motion off, save a local note, or export the exact case and calculated results. No inputs or notes are uploaded.
+- Step through the explanation, turn motion off, save a local note, or export the exact case and calculated results. No inputs or notes are uploaded. The local presentation editor can download a styled static page with disabled controls; use the hosted application for calculations.
 
 The application replays the frozen first execution. It does not infer identities from new/private data. Each graph file is verified against its declared SHA256 before use. Full results and stronger controls remain visible rather than only favorable examples.
 

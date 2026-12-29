@@ -22,6 +22,8 @@ let state = {
   note: "",
 };
 const cache = new Map();
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+function syncTheme() { $("theme").setAttribute("aria-pressed", String(document.documentElement.dataset.theme === "dark")); }
 const explanation = [
   "Start with a mathematical reference graph and the fixed low-pass filter. No real identities are involved.",
   "Change excitation covariance. A constant common mode and a signed common mode have the same strength but different directions.",
@@ -72,10 +74,7 @@ function current() {
 }
 function controls() {
   $("motion").setAttribute("aria-pressed", String(motionOff));
-  $("theme").textContent =
-    document.documentElement.dataset.theme === "dark"
-      ? "Light theme"
-      : "Dark theme";
+  syncTheme();
   document
     .querySelectorAll("[data-mechanism]")
     .forEach((b) =>
@@ -256,6 +255,8 @@ async function loadGraph(id, restoreK = null) {
   $("case-interpretation").textContent = "";
   $("calculation").setAttribute("aria-busy", "true");
   $("export").disabled = true;
+  controls();
+  graphChoices();
   $("load-status").textContent = "Loading " + id + "…";
   $("retry").hidden = true;
   try {
@@ -291,6 +292,7 @@ async function loadGraph(id, restoreK = null) {
     $("load-status").textContent =
       "Saved graph verified · 60 covariance conditions · all K retained";
     $("calculation").setAttribute("aria-busy", "false");
+    return true;
   } catch (e) {
     if (generation !== request) return;
     $("load-status").textContent =
@@ -302,6 +304,7 @@ async function loadGraph(id, restoreK = null) {
     $("case-interpretation").textContent =
       "No result is shown for this missing graph.";
     $("calculation").setAttribute("aria-busy", "false");
+    return false;
   }
 }
 function refresh() {
@@ -429,7 +432,7 @@ function results() {
   );
   lines += "</svg>";
   $("results-content").innerHTML =
-    `<div class="chart-layout"><section class="chart-block"><h3>Same strength, different direction</h3><p class="fine">512 samples · K=n−1 · all 93 eligible graphs</p>${bars}</section><section class="chart-block"><h3>More samples leave a mismatch</h3><p class="fine">Dark: iid · copper: signed .75 · sample count on x-axis</p>${lines}</section></div><div class="results-note"><p><b>Registered difference: ${(100 * s.primary.mean_difference).toFixed(2)} percentage points.</b> Across graph means, ${s.primary.graph_win_tie_loss[0]} improved, ${s.primary.graph_win_tie_loss[1]} tied and ${s.primary.graph_win_tie_loss[2]} declined. These are outcomes of a fixed constructed family, not estimates of real-world prevalence.</p><p>The full-K control reaches ${pct(s.table["sample/512/signed075/full"].mean_asymmetric_accuracy)} under signed .75. The stronger known-filter covariance control reaches ${pct(s.privileged_covariance_control["sample/512/signed075"].mean_asymmetric_accuracy)}. It uses extra information; this project does not introduce a better matching algorithm.</p><p>${s.graphs_where_single_swap_overestimates_asymmetry} of 139 graphs have asymmetric sets overestimated by isolated-swap detection. The paper already acknowledges that approximation. ${s.reference_degenerate_graphs} reference graphs have repeated spectra; raw eigenvector assignments can depend on their basis.</p></div><details><summary>Posthoc nondegenerate sensitivity and all registered groups</summary><p>On ${index.sensitivity.graphs} primary-eligible graphs without repeated reference eigenvalues, the descriptive sensitivity is ${pct(index.sensitivity.iid_mean_accuracy)} iid versus ${pct(index.sensitivity.signed075_mean_accuracy)} signed .75. This is posthoc and does not replace the primary.</p><div class="matrix-scroll"><table><caption>All primary/full-K groups; undefined-accuracy graphs remain saved</caption><thead><tr><th>Group</th><th>Eligible rows</th><th>Mean accuracy</th></tr></thead><tbody>${Object.entries(
+    `<div class="chart-layout"><section class="chart-block"><h3>Same strength, different direction</h3><p class="fine">512 samples · K=n−1 · all 93 eligible graphs</p>${bars}</section><section class="chart-block"><h3>More samples leave a mismatch</h3><p class="fine">Dark: iid · copper: signed .75 · sample count on x-axis</p>${lines}</section></div><div class="results-note"><p><b>Registered difference: ${(100 * s.primary.mean_difference).toFixed(2)} percentage points.</b> Across graph means, ${s.primary.graph_win_tie_loss[0]} improved, ${s.primary.graph_win_tie_loss[1]} tied and ${s.primary.graph_win_tie_loss[2]} declined. These are outcomes of a fixed constructed family, not estimates of real-world prevalence.</p><p>The full-K control reaches ${pct(s.table["sample/512/signed075/full"].mean_asymmetric_accuracy)} under signed .75. The stronger known-filter covariance control reaches ${pct(s.privileged_covariance_control["sample/512/signed075"].mean_asymmetric_accuracy)}. It uses extra information; this project does not introduce a better matching algorithm.</p><p>${s.graphs_where_single_swap_overestimates_asymmetry} of 139 graphs have asymmetric sets overestimated by isolated-swap detection. The paper already acknowledges that approximation. ${s.reference_degenerate_graphs} reference graphs have repeated spectra; raw eigenvector assignments can depend on their basis.</p></div><details><summary>Posthoc nondegenerate sensitivity and all registered groups</summary><p>On ${index.sensitivity.graphs} primary-eligible graphs without repeated reference eigenvalues, the descriptive sensitivity is ${pct(index.sensitivity.iid_mean_accuracy)} iid versus ${pct(index.sensitivity.signed075_mean_accuracy)} signed .75. This is posthoc and does not replace the primary.</p><div class="matrix-scroll" role="region" aria-label="All registered result groups" tabindex="0"><table><caption>All primary/full-K groups; undefined-accuracy graphs remain saved</caption><thead><tr><th>Group</th><th>Eligible rows</th><th>Mean accuracy</th></tr></thead><tbody>${Object.entries(
       s.table,
     )
       .map(
@@ -519,15 +522,14 @@ document.addEventListener("click", async (e) => {
       graphChoices();
       break;
     case "retry":
-      index ? await loadGraph(state.graph, state.k) : await loadIndex();
+      if (index) {
+        if (await loadGraph(state.graph, state.k)) message("Selected graph loaded. Review inputs are unchanged.");
+      } else await loadIndex();
       break;
     case "theme":
       document.documentElement.dataset.theme =
         document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      b.textContent =
-        document.documentElement.dataset.theme === "dark"
-          ? "Light theme"
-          : "Dark theme";
+      syncTheme();
       render();
       results();
       break;
@@ -542,7 +544,7 @@ document.addEventListener("click", async (e) => {
       if (!bundle) break;
       stop();
       step = 0;
-      if (motionOff || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (motionOff || reducedMotion.matches) {
         render();
         $("step-copy").textContent =
           explanation[0] + " Motion is off; use Next step.";
@@ -595,8 +597,10 @@ document.addEventListener("click", async (e) => {
         const saved = validateSaved(JSON.parse(raw));
         undo = structuredClone(state);
         state = structuredClone(saved);
-        await loadGraph(state.graph, state.k);
-        message("Saved review restored. Undo returns to the previous case.");
+        const loaded = await loadGraph(state.graph, state.k);
+        message(loaded
+          ? "Saved review restored. Undo returns to the previous case."
+          : "Saved inputs selected, but graph data did not load. Retry to load results or Undo to return to the previous inputs.");
       } catch (err) {
         message("Review could not be restored: " + err.message);
       }
@@ -605,8 +609,8 @@ document.addEventListener("click", async (e) => {
       if (undo) {
         state = undo;
         undo = null;
-        await loadGraph(state.graph, state.k);
-        message("Previous case restored.");
+        const loaded = await loadGraph(state.graph, state.k);
+        message(loaded ? "Previous case restored." : "Previous inputs selected, but graph data did not load. Retry to load results.");
       }
       break;
     case "clear":
@@ -621,7 +625,7 @@ document.addEventListener("click", async (e) => {
       if (bundle) {
         exportJson("signal-atlas-review.json", review());
         message(
-          "Case exported with source-bound inputs, matrices and results.",
+          "Case download prepared with the selected inputs, matrices and saved results.",
         );
       }
       break;
@@ -662,6 +666,9 @@ document.addEventListener("change", (e) => {
     refresh();
   }
 });
+reducedMotion.addEventListener("change", () => { if (reducedMotion.matches) { stop(); render(); } });
+window.addEventListener("presentation-edit-open", stop);
+document.addEventListener("focusin", event => { if (event.target.closest("button,input,select,textarea,a,summary")) stop(); });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) stop();
 });
@@ -707,3 +714,12 @@ document.addEventListener("pointerleave", () =>
 );
 controls();
 loadIndex();
+
+document.addEventListener("keydown", event => {
+  if ((event.metaKey || event.ctrlKey) && event.key === "e") { event.preventDefault(); window.openEditor(); }
+  if (event.key === "Escape") {
+    if ($("ui-editor-modal").style.display !== "none") window.closeSourceEditor();
+    else if ($("ui-edit-bar").style.display !== "none") window.cancelEdits();
+  }
+  if ((event.metaKey || event.ctrlKey) && event.key === "0") { event.preventDefault(); window.adjSize(1 - Number(document.documentElement.style.getPropertyValue("--font-scale") || 1)); }
+});

@@ -1,6 +1,6 @@
 {
   "site/.nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "site/app.js": "d092003a5fdda0b2f0ff8967ecdce427ea360148bd63cbcf129ddf31eb6b99f5",
+  "site/app.js": "63af2612fa89f6687ac4119d3c1f7dd942f2874ab5300edb0219f7c388331ee5",
   "site/fonts/big-shoulders-OFL.txt": "fbc746aabf0eb1847dfd92e2efc4596d79fa897d60b8e64062a22f585508fb3f",
   "site/fonts/big-shoulders-SOURCE.txt": "bdb1ded9454352cb2f533d619731e1b0767dd82cfb5a05ed897a4119cec10e59",
   "site/fonts/big-shoulders-normal-100-900-latin.woff2": "f6bc5bafdcae342b2551cc1068a0ad889621c1a8f6f36254b6224933d266f473",
@@ -146,8 +146,8 @@
   "site/graphs/atlas97.json": "c1071fab83bfff95ac7766924d91e11e486a1058374fac23772461a881b057f9",
   "site/graphs/atlas98.json": "13dd7e742f98d531151fe94b25da9e36290a979e4319f2bed93900959e519a7d",
   "site/graphs/atlas99.json": "8b5fa57044f8476fc966e024838741a46bb29e96e4a635ce5eef4983746e3727",
-  "site/index.html": "e5f88472f21c590cfb295f9be6ef98a48f70658766743445d9a7959d374129b2",
+  "site/index.html": "1590d54aff8bca66240bdda5bc2cd51286e29854696856801b961f00c119e0e0",
   "site/index.json": "0eac21587efd501c588d895747095a9c3570e02faeaea096e7762a6b42d704aa",
   "site/math.mjs": "85c1a87fc457598a835b1f6391e3e6a2f5a9fee97de0e9fb3dfec25e486a685c",
-  "site/style.css": "3576ad9bd3b0449ba11df1320de74e7cd2507d9a43b6d486425070d5ee65051e"
+  "site/style.css": "e4861a57b995b95e7792a49e6cca98dda3a2b9ede23f8ae8763ed9720d951a55"
 }
