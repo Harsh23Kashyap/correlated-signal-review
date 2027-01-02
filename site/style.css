@@ -345,7 +345,6 @@ fieldset > label {
   border-radius: 16px;
 }
 #calculation[aria-busy="true"] {
-  opacity: 0.65;
   pointer-events: none;
 }
 .case-heading {
